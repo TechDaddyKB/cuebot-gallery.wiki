@@ -29,5 +29,9 @@ Then merge with **Squash and merge**, titled `Add <name>` / `Update <name>`.
 
 ## Repository settings (for owners)
 
-- Protect `main`: require a pull request and the **Check items** status.
+- `main` is protected (since 2026-10-30): changes need a pull request, the **Check items** status (`check`) must pass
+  on a branch that is up to date with `main`, and force pushes and deleting `main` are blocked. No approving review is
+  required, so a lone maintainer can merge their own pull requests.
+- Admins are not held to these rules, so a maintainer can commit a takedown straight to `main`. Use that only for
+  takedowns; everything else goes through a pull request.
 - Keep the Actions workflow permissions read-only (it only checks; it never commits).
